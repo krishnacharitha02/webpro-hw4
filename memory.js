@@ -1,8 +1,8 @@
 //🍕🧇🍜🍧🍥☕🍎🥔🥥🧋🍩🌯
-const emojis = [
-    "🍕", "🧇", "🍜", "🍧",
-    "🍥", "☕", "🍎", "🥔",
-    "🥥", "🧋", "🍩", "🌯"
+const images = ["images/apple.jpeg", "images/bubbletea.jpeg", "images/burrito.jpeg",
+    "images/coconut.jpeg", "images/coffee.jpeg", "images/donut.jpeg", 
+    "images/icecream.jpeg", "images/noodles.jpeg", "images/pizza.jpg", "images/potato.jpeg",
+    "images/sushi.jpg", "images/waffle.jpeg"
 ];
 
 const startButton = document.getElementById("start");
@@ -32,15 +32,26 @@ function resetGame(){
 }
 
 function timeStart(pairCount){
-    remainTime = pairCount*10;
+    if(pairCount==8){
+        remainTime=120;
+    }
+    else if(pairCount==10){
+        remainTime=150;
+    }
+    else{
+        remainTime=180;
+    }
     timeDisp.textContent = remainTime;
     clearInterval(timer);
     timer = setInterval(function(){
         remainTime--;
-        timeDisp.textContent=remainTime;
+        if (remainTime>=0){
+            timeDisp.textContent=remainTime;
+        }
         if(remainTime<0){
             score--;
             scoreDisp.textContent=score;
+            timeDisp.textContent= "Overtime: "+ Math.abs(remainTime);
         }
     }, 1000);
 }
@@ -49,15 +60,18 @@ function hideCards(memoTime){
     setTimeout(function() {
         const allCards = document.getElementsByClassName("card");
         for (let i=0; i<allCards.length; i++) {
-            allCards[i].textContent = "?";
+            allCards[i].innerHTML = allCards[i].back;
         }
     }, memoTime*1000);
 }
 
 function flipCards(card, pairCount){
     if (closeBoard){return;}
-    if (card.textContent != "?"){return;}
-    card.textContent=card.value;
+    if (card.innerHTML.includes("img")){return;}
+    let img = document.createElement("img");
+    img.src= card.value;
+    card.innerHTML="";
+    card.appendChild(img);
     if (firstCard==null){
         firstCard=card;
     }
@@ -94,8 +108,8 @@ function hideWrong(){
     scoreDisp.textContent=score;
     closeBoard=true;
     setTimeout(function(){
-        firstCard.textContent="?";
-        secondCard.textContent="?";
+        firstCard.innerHTML=firstCard.back;
+        secondCard.innerHTML=secondCard.back;
         firstCard = null;
         secondCard=null;
         closeBoard=false;
@@ -107,7 +121,7 @@ startButton.onclick = function() {
     const memoTime = Number(difficulty.value);
     resetGame();
     timeStart(pairCount);
-    let cards = emojis.slice(0, pairCount);
+    let cards = images.slice(0, pairCount);
     cards = cards.concat(cards);
     cards.sort(function() {
         return Math.random() - 0.5;
@@ -119,8 +133,11 @@ startButton.onclick = function() {
         const card = document.createElement("button");
         card.className = "card";
         card.id = "card" +i;
-        card.textContent = cards[i];
         card.value = cards[i];
+        let img= document.createElement("img");
+        img.src = cards[i];
+        card.appendChild(img);
+        card.back = i+1;
         card.onclick = function(){
             flipCards(card, pairCount);
         }

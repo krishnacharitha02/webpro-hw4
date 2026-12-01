@@ -97,14 +97,14 @@ button:hover{background-color: #828700;}
 /***matching game***/
 #gameBoard{
    display: grid;
-   grid-template-columns: repeat(4,80px);
-   gap: 15px;
+   grid-template-columns: repeat(4,110px);
+   gap: 20px;
    justify-content: center;
-   margin-top: 20px;
+   margin-top: 25px;
 }
 .card{
-   width: 82px;
-   height: 82px;
+   width: 110px;
+   height: 110px;
    font-size: 35px;
    background: #447D51;
    border: 2px solid #828700;
@@ -142,7 +142,7 @@ button:hover{background-color: #828700;}
 }
 
 .container{
-   max-width: 900px;
+   max-width: 1000px;
    margin: auto;
    background: #D2E5C5;
    padding: 30px;
@@ -171,4 +171,10 @@ button:hover{background-color: #828700;}
 .scoring li{
    margin: 8px 0;
    color: black;
+}
+.card img{
+   width: 85px;
+   height: 85px;
+   object-fit: cover;
+   border-radius: 8px;
 }
